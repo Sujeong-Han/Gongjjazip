@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공짜집 · 무로그인 1분 컷 공공기관 경품·공모전 모음</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #181a20;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #f97316;
+      --accent-soft: #fff7ed;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1117;
+        --card: #181b23;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #2a2f3a;
+        --primary: #60a5fa;
+        --primary-soft: #1e293b;
+        --accent: #fb923c;
+        --accent-soft: #2a1b12;
+        --green: #4ade80;
+        --green-soft: #132a1c;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+
+    header { margin-bottom: 20px; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .title-wrap h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .title-wrap p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .stat-value.accent { color: var(--accent); }
+    .stat-value.green { color: var(--green); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab.active {
+      background: var(--text);
+      color: var(--card);
+      border-color: var(--text);
+    }
+
+    .toggle-hide {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-hide input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1000px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .card:hover { transform: translateY(-2px); }
+    .card.is-done { opacity: 0.6; }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-dday { background: var(--accent-soft); color: var(--accent); }
+    .badge-nologin { background: var(--green-soft); color: var(--green); }
+    .badge-cat { background: var(--primary-soft); color: var(--primary); }
+
+    .org {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 8px 0 2px;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .prize-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      background: var(--bg);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ai-tip {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .btn-check {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-check.checked {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .btn-go {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <div class="title-wrap">
+          <h1>🎁 공짜집</h1>
+          <p>회원가입·본인인증 없는 1분 컷 공공기관 경품 &amp; 공모전 모음</p>
+        </div>
+        <span class="ai-badge">✨ AI 자동 요약 · 마감순</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">남은 기회</div>
+          <div class="stat-value accent" id="stat-open">0건</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">응모 완료</div>
+          <div class="stat-value green" id="stat-done">0건</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">이번 주 마감</div>
+          <div class="stat-value" id="stat-soon">0건</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="all">전체</button>
+        <button class="tab" data-cat="coffee">☕ 기프티콘</button>
+        <button class="tab" data-cat="gift">🎁 상품권·현물</button>
+        <button class="tab" data-cat="contest">🏆 소규모 공모전</button>
+      </div>
+      <label class="toggle-hide">
+        <input type="checkbox" id="hideDone" />
+        완료한 항목 숨기기
+      </label>
+    </div>
+
+    <main class="grid" id="list"></main>
+
+    <footer>
+      <span>공짜집 · 로그인·본인인증 없이 참여할 수 있는 공식 이벤트만 AI가 선별해 정리합니다.</span>
+      <span id="badge-slot"></span>
+    </footer>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: "ictr-best10",
+        org: "인천교통공사",
+        title: "경영성과 BEST 10 선호도 조사",
+        cat: "coffee",
+        catLabel: "☕ 기프티콘",
+        deadline: "2026-12-06",
+        announce: "12.09(수)",
+        prize: "스타벅스 1만 원권 (10명)",
+        tip: "경영성과 20개 중 5개 고르고 이름·연락처만 입력하면 끝!",
+        time: "2분 컷",
+        url: "https://form.naver.com/response/Ah2ud8Bb8C3"
+      },
+      {
+        id: "mofe-salary",
+        org: "재정경제부",
+        title: "월급방위대 대국민 온라인 의견수렴",
+        cat: "coffee",
+        catLabel: "☕ 기프티콘",
+        deadline: "2026-12-07",
+        announce: "개별 안내",
+        prize: "커피쿠폰 1만 원 (30명)",
+        tip: "직장인 한정 아님! 전국민 누구나 관심분야·건의 1줄 입력.",
+        time: "1분 컷",
+        url: "https://form.naver.com/response/2mRgatOeG76"
+      },
+      {
+        id: "yongin-sns",
+        org: "용인시산업진흥원",
+        title: "SNS채널 이용 만족도 조사",
+        cat: "gift",
+        catLabel: "🎁 상품권·현물",
+        deadline: "2026-12-07",
+        announce: "추첨 발표",
+        prize: "3단 자동 양우산 (20명)",
+        tip: "타 지역 거주자도 참여 가능! 배송지 입력 포함 2분 소요.",
+        time: "2분 컷",
+        url: "https://form.naver.com/response/70yOcgoA4jy"
+      },
+      {
+        id: "asan-naming",
+        org: "아산시",
+        title: "시민참여 온라인 플랫폼 명칭 공모전",
+        cat: "contest",
+        catLabel: "🏆 소규모 공모전",
+        deadline: "2026-12-07",
+        announce: "12월 중",
+        prize: "최우수 30만 원 등 시상금",
+        tip: "전국민 누구나 참여 가능! 짧은 플랫폼 이름 + 의미 작성.",
+        time: "5분 컷",
+        url: "https://www.asan.go.kr"
+      },
+      {
+        id: "tongyeong-fish",
+        org: "통영시",
+        title: "명품 수산물 선정 설문조사",
+        cat: "coffee",
+        catLabel: "☕ 기프티콘",
+        deadline: "2026-12-11",
+        announce: "12.23(수)",
+        prize: "스타벅스 5,000원권 (100명)",
+        tip: "거주지 제한 없음. 선호 수산물 고르면 바로 응모 완료.",
+        time: "1분 컷",
+        url: "https://form.naver.com/response/JNGZ0eABOxH"
+      },
+      {
+        id: "kdca-sns",
+        org: "질병관리청",
+        title: "2026년 SNS 채널 만족도 조사",
+        cat: "gift",
+        catLabel: "🎁 상품권·현물",
+        deadline: "2026-12-13",
+        announce: "12.18(금)",
+        prize: "네이버페이 1만 원권 (50명)",
+        tip: "구글폼 익명 설문. 블로그·유튜브 만족도 체크 후 연락처 입력.",
+        time: "2분 컷",
+        url: "https://docs.google.com/forms/d/e/1FAIpQLSccD3pQpPl3l1LI9dmz2PqVYJAx2V4KRJvZaRqbdhv3u4c85A/viewform"
+      },
+      {
+        id: "tour-know",
+        org: "한국문화관광연구원",
+        title: "관광지식정보시스템 만족체감도 조사",
+        cat: "gift",
+        catLabel: "🎁 상품권·현물",
+        deadline: "2026-12-13",
+        announce: "12월 중",
+        prize: "올리브영 1만 원권 (100명)",
+        tip: "2026년 tour.go.kr 이용 경험이 있는 분만 대상(Q0 체크).",
+        time: "2분 컷",
+        url: "https://forms.gle/ERBUH37ThyA2m7hAA"
+      },
+      {
+        id: "nmf-newsletter",
+        org: "국립박물관문화재단",
+        title: "뉴스레터 만족도 조사",
+        cat: "coffee",
+        catLabel: "☕ 기프티콘",
+        deadline: "2026-12-20",
+        announce: "개별 연락",
+        prize: "기프티콘 추첨",
+        tip: "구독 이메일 대조 없이 간단한 만족도 20문항 응답.",
+        time: "3분 컷",
+        url: "https://form.naver.com/response/5HP56RXqhUO"
+      }
+    ];
+
+    const TODAY = new Date("2026-12-04T00:00:00+09:00");
+    let currentCat = "all";
+
+    function getDday(deadlineStr) {
+      const target = new Date(deadlineStr + "T00:00:00+09:00");
+      const diff = Math.round((target - TODAY) / (1000 * 60 * 60 * 24));
+      if (diff < 0) return { text: "마감", diff };
+      if (diff === 0) return { text: "D-DAY", diff };
+      return { text: `D-${diff}`, diff };
+    }
+
+    function isDone(id) {
+      return localStorage.getItem("gongjjazip_done_" + id) === "1";
+    }
+
+    function toggleDone(id) {
+      const next = isDone(id) ? "0" : "1";
+      localStorage.setItem("gongjjazip_done_" + id, next);
+      render();
+    }
+
+    function render() {
+      const hideDone = document.getElementById("hideDone").checked;
+      const listEl = document.getElementById("list");
+
+      let doneCount = 0;
+      let soonCount = 0;
+      ITEMS.forEach(item => {
+        if (isDone(item.id)) doneCount++;
+        const { diff } = getDday(item.deadline);
+        if (diff >= 0 && diff <= 3) soonCount++;
+      });
+
+      document.getElementById("stat-open").textContent = (ITEMS.length - doneCount) + "건";
+      document.getElementById("stat-done").textContent = doneCount + "건";
+      document.getElementById("stat-soon").textContent = soonCount + "건";
+
+      const filtered = ITEMS
+        .filter(item => currentCat === "all" || item.cat === currentCat)
+        .filter(item => !hideDone || !isDone(item.id))
+        .sort((a, b) => a.deadline.localeCompare(b.deadline));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty">조건에 맞는 이벤트가 없어요!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const done = isDone(item.id);
+        const { text: ddayText } = getDday(item.deadline);
+        return `
+          <article class="card ${done ? "is-done" : ""}">
+            <div>
+              <div class="badges">
+                <span class="badge badge-dday">${ddayText}</span>
+                <span class="badge badge-nologin">무로그인</span>
+                <span class="badge badge-cat">${item.catLabel}</span>
+              </div>
+              <div class="org">${item.org}</div>
+              <h2 class="card-title">${item.title}</h2>
+              <div class="prize-box">🎁 ${item.prize}</div>
+              <p class="ai-tip">💡 ${item.tip}</p>
+            </div>
+            <div>
+              <div class="meta-row">
+                <span>⏱ ${item.time}</span>
+                <span>마감 ${item.deadline.slice(5)} · 발표 ${item.announce}</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn-check ${done ? "checked" : ""}" onclick="toggleDone('${item.id}')">
+                  ${done ? "✅ 응모 완료" : "응모 체크"}
+                </button>
+                <a class="btn-go" href="${item.url}" target="_blank" rel="noopener">
+                  바로 가기 ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("tab")) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      e.target.classList.add("active");
+      currentCat = e.target.dataset.cat;
+      render();
+    });
+
+    document.getElementById("hideDone").addEventListener("change", render);
+
+    render();
+  </script>
+</body>
+</html>
